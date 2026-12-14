@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --flyer-yellow: #FFE500;
+    --flyer-red: #E8212B;
+    --flyer-blue: #1E6FD9;
+    --flyer-white: #FFFFFF;
+    --flyer-magenta: #E040C8;
+    --flyer-black: #111111;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1E6FD9;
+    color: #111111;
+    font-family: 'Silkscreen', 'Pixelify Sans', monospace;
+  }
+}
+
+/* Font families with guaranteed system fallbacks */
+.font-comic {
+  font-family: 'Bangers', 'Lilita One', Impact, 'Arial Black', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-lilita {
+  font-family: 'Lilita One', 'Bangers', Impact, sans-serif;
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', 'Pixelify Sans', 'Courier New', monospace;
+}
+
+.font-pixel-alt {
+  font-family: 'Pixelify Sans', 'Silkscreen', 'Courier New', monospace;
+}
+
+.font-bangla {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Vrinda', sans-serif;
+}
+
+.font-price {
+  font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+}
+
+/* Blue ground with subtle ~6% contrast polka dots */
+.polka-bg {
+  background-color: #1E6FD9;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 22%, transparent 23%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 22%, transparent 23%);
+  background-position: 0 0, 56px 56px;
+  background-size: 112px 112px;
+}
+
+/* Halftone texture reserved strictly for speech bubbles */
+.halftone-bubble {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.6px, transparent 1.6px);
+  background-size: 10px 10px;
+}
+
+/* Missing asset diagonal stripe */
+.missing-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #FFE500,
+    #FFE500 10px,
+    #111111 10px,
+    #111111 20px
+  );
+}
+
+/* Comic headline stacked hard shadows (no blur) */
+.comic-shadow {
+  color: #FFE500;
+  font-style: italic;
+  text-shadow:
+    3px 3px 0 #E8212B,
+    6px 6px 0 #111111,
+    -2px -2px 0 #111111,
+    2px -2px 0 #111111,
+    -2px 2px 0 #111111;
+}
+
+.comic-shadow-red {
+  color: #E8212B;
+  font-style: italic;
+  text-shadow:
+    3px 3px 0 #FFE500,
+    6px 6px 0 #111111,
+    -2px -2px 0 #111111,
+    2px -2px 0 #111111,
+    -2px 2px 0 #111111;
+}
+
+.magenta-outline-text {
+  color: #E040C8;
+  text-shadow:
+    -3px -3px 0 #111111,
+    3px -3px 0 #111111,
+    -3px 3px 0 #111111,
+    3px 3px 0 #111111,
+    0 -3px 0 #111111,
+    0 3px 0 #111111,
+    -3px 0 0 #111111,
+    3px 0 0 #111111,
+    6px 6px 0 #111111;
+}
+
+/* Die-cut sticker static filter wrapper (8-way white border + hard 6px black offset shadow) */
+.diecut-sticker-filter {
+  filter:
+    drop-shadow(2px 0 0 #FFFFFF)
+    drop-shadow(-2px 0 0 #FFFFFF)
+    drop-shadow(0 2px 0 #FFFFFF)
+    drop-shadow(0 -2px 0 #FFFFFF)
+    drop-shadow(2px 2px 0 #FFFFFF)
+    drop-shadow(-2px -2px 0 #FFFFFF)
+    drop-shadow(2px -2px 0 #FFFFFF)
+    drop-shadow(-2px 2px 0 #FFFFFF)
+    drop-shadow(6px 6px 0 #111111);
+}
+
+/* Very low-opacity cached 200x200 tileable SVG feTurbulence paper-grain texture */
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* Unified flyer tactile surface tokens: 3px black border, 6px 6px 0 hard shadow, crisp 0px corners */
+.flyer-btn {
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  border-radius: 0px;
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  cursor: pointer;
+}
+
+.flyer-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 #111111;
+}
+
+.flyer-btn:active:not(:disabled),
+.flyer-btn-pressed {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 2px 2px 0 #111111 !important;
+}
+
+.flyer-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.flyer-card {
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  border-radius: 0px;
+}
+
+/* Compositor-only (transform + opacity) animations */
+@keyframes char-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes char-talk-bob {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  35% {
+    transform: translateY(-8px) scaleY(1.03);
+  }
+  70% {
+    transform: translateY(2px) scaleY(0.97);
+  }
+}
+
+@keyframes char-annoyed-lean {
+  0%, 100% {
+    transform: rotate(-4.5deg) translateX(-3px);
+  }
+  50% {
+    transform: rotate(-3deg) translateX(2px);
+  }
+}
+
+@keyframes steam-rise-a {
+  0% {
+    transform: translateY(0px) scaleY(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-76px) scaleY(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes steam-rise-b {
+  0% {
+    transform: translateY(0px) scaleY(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-88px) scaleY(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes sticker-pop {
+  0% {
+    transform: scale(0.85) rotate(-4deg);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1.06) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+.anim-char-idle {
+  animation: char-sway 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-char-talk {
+  animation: char-talk-bob 0.55s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-char-annoyed {
+  animation: char-annoyed-lean 1.4s steps(2, end) infinite;
+  will-change: transform;
+}
+
+.anim-steam-a {
+  animation: steam-rise-a 3.2s linear infinite;
+  will-change: transform, opacity;
+}
+
+.anim-steam-b {
+  animation: steam-rise-b 3.6s linear infinite;
+  will-change: transform, opacity;
+}
+
+.anim-sticker-pop {
+  animation: sticker-pop 0.24s cubic-bezier(0.2, 1.3, 0.4, 1) forwards;
+}
+
+/* Custom pixel scrollbar for asset loader */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #FFE500;
+  border-left: 3px solid #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8212B;
+  border: 3px solid #111111;
+}
